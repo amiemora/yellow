@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import EnterpriseCaseStudyModal from './EnterpriseCaseStudyModal';
 import LitSignalCaseStudyModal from './LitSignalCaseStudyModal';
+import CollectionsLabCaseStudyModal from './CollectionsLabCaseStudyModal';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -65,6 +66,28 @@ const caseStudies = [
     pillars: ['CDC Sync Engine', 'Outbox Webhooks', 'PostgreSQL Warehouse'],
   },
   {
+    id: 'collections-lab',
+    className: 'featured enterprise-featured litsignal-featured',
+    icon: '🛡️',
+    tag: 'New · Open-Source Reliability Lab',
+    roleTag: 'Systems Architect & Applied AI Engineer',
+    title: 'Collections Floor Reliability Lab & On-Call AI Copilot',
+    challenge:
+      'Reproducing why mid-size receivables floors freeze when mid-day batch imports collide with legacy FOR UPDATE work queues and small database pools.',
+    architecture:
+      'Built a 100% synthetic PostgreSQL 16 + FastAPI benchmark pairing FOR UPDATE SKIP LOCKED, fail-fast timeouts, and UNLOGGED COPY staging with an isolated-connection On-Call AI Copilot validated by strict Pydantic schemas.',
+    product:
+      'Reproducible Docker Compose lab with Reg F 7-in-7 compliance guardrails, OCC payment posting, live root-blocker triage, and a standalone Downtime Cost Calculator.',
+    roi: 'Cut max latency ~119x (12.2s → 103ms), eliminated all 25 collector stalls, nearly doubled throughput, and diagnosed active lock storms in 28.2ms.',
+    stats: [
+      { label: 'Max Latency Cut', value: '~119x' },
+      { label: 'Collector Stalls', value: '25 → 0' },
+      { label: 'Live AI Triage', value: '28.2ms' },
+    ],
+    hasDeepdive: 'collections-lab',
+    pillars: ['PostgreSQL SKIP LOCKED', 'Pydantic AI Copilot', 'Downtime ROI UI'],
+  },
+  {
     id: 'salesgenius',
     className: 'featured',
     icon: '🚀',
@@ -123,10 +146,12 @@ const infraCards = [
 export default function CaseStudySection() {
   const [ldiModalOpen, setLdiModalOpen] = useState(false);
   const [litsignalModalOpen, setLitsignalModalOpen] = useState(false);
+  const [collectionsModalOpen, setCollectionsModalOpen] = useState(false);
 
   const openModal = (id) => {
     if (id === 'ldi') setLdiModalOpen(true);
     if (id === 'litsignal') setLitsignalModalOpen(true);
+    if (id === 'collections-lab') setCollectionsModalOpen(true);
   };
 
   return (
@@ -273,6 +298,10 @@ export default function CaseStudySection() {
       <LitSignalCaseStudyModal
         isOpen={litsignalModalOpen}
         onClose={() => setLitsignalModalOpen(false)}
+      />
+      <CollectionsLabCaseStudyModal
+        isOpen={collectionsModalOpen}
+        onClose={() => setCollectionsModalOpen(false)}
       />
     </>
   );
